@@ -1,0 +1,905 @@
+/* Master van de eigen CSS voor goudzoeker.be. Gepubliceerd via GitHub (logantacode/goudzoeker, css/goudzoeker.css) en jsDelivr. Simvoly laadt het via Aangepaste kopmarkeringen; Aangepaste CSS blijft leeg, want Simvoly kapt dat veld zonder melding af op 20.000 tekens.
+   Na elke wijziging: maak goudzoeker.user.css opnieuw (dit bestand met de UserStyle-kop en een @-moz-document-blok), want Stylus volgt dat bestand met live reload. */
+/* ===================================================== */
+/* ===== VARIABELEN ===== */
+/* ===================================================== */
+/* Design tokens. Kleuren: master is het palet in Simvoly; de hexwaarde is alleen reserve. Lichtgroen staat niet in het palet. */
+:root {
+    /* KLEUREN */
+    /* Donkergroen */
+    --co-primary: var(--color-primary, #00403B);
+    /* Goud */
+    --co-secondary1: var(--color-secondary1, #C58B19);
+    /* Zand */
+    --co-secondary2: var(--color-secondary2, #F3EADB);
+    /* Salie */
+    --co-secondary3: var(--color-secondary3, #E4EBE4);
+    /* Achtergrondwit */
+    --co-secondary4: var(--color-secondary4, #F9F8F4);
+    /* Lichtgroen subtitels */
+    --co-secondary5: #468579;
+    /* Tekstkleur */
+    --co-text: var(--color-text, #00403B);
+    /* FONTS */
+    /* Font families */
+    --ff-body: "Noto Sans", sans-serif;
+    --ff-h1: "Castoro", serif;
+    --ff-h2: "Castoro", serif;
+    --ff-h3: "Castoro", serif;
+    --ff-h4: "Castoro", serif;
+    --ff-h5: "Castoro", serif;
+    --ff-h6: "Castoro", serif;
+    /* Font sizes */
+    --fs-xxsmall: 12px;
+    --fs-xsmall: 14px;
+    --fs-small: 16px;
+    --fs-body: 18px;
+    --fs-h1: 60px;
+    --fs-h2: 46px;
+    --fs-h3: 36px;
+    --fs-h4: 28px;
+    --fs-h5: 22px;
+    --fs-h6: 18px;
+    /* Font weights body text */
+    --fw-regular: 400;
+    --fw-bold: 600;
+    /* Line heights */
+    --lh-body: 1.7em;
+    --lh-h1: 1.1em;
+    --lh-h2: 1.1em;
+    --lh-h3: 1.2em;
+    --lh-h4: 1.2em;
+    --lh-h5: 1.3em;
+    --lh-h6: 1.4em;
+    /* SPATIËRING */
+    /* Ruimte boven en onder een sectie: vast binnen grenzen, i.p.v. Simvoly's padding die meegroeit met het venster */
+    --sp-sectie: clamp(48px, 4vw, 80px);
+    /* BORDER RADIUS */
+    --br-block: 30px;
+    --br-field: 60px;
+    --br-button: 999px;
+}
+
+@media (max-width: 1024px) {
+    /* Design tokens tot 1024px */
+    :root {
+        /* Font sizes */
+        --fs-h1: 48px;
+        --fs-h2: 38px;
+        --fs-h3: 30px;
+        --fs-h4: 24px;
+        --fs-h5: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Design tokens tot 768px */
+    :root {
+        /* Font sizes */
+        --fs-xxsmall: 11px;
+        --fs-xsmall: 13px;
+        --fs-small: 15px;
+        --fs-body: 17px;
+        --fs-h1: 38px;
+        --fs-h2: 32px;
+        --fs-h3: 26px;
+        --fs-h4: 22px;
+        --fs-h5: 19px;
+        --fs-h6: 17px;
+        /* Line heights */
+        --lh-body: 1.6em;
+        --lh-h1: 1.1em;
+        --lh-h2: 1.2em;
+        --lh-h3: 1.2em;
+        --lh-h4: 1.3em;
+        --lh-h5: 1.3em;
+        --lh-h6: 1.4em;
+    }
+}
+
+/* Titel 1 */
+html body :is(h1, .text-widget-content h1) {
+    font-size: var(--fs-h1) !important;
+    line-height: var(--lh-h1) !important;
+}
+
+/* Titel 2 */
+html body :is(h2, .text-widget-content h2) {
+    font-size: var(--fs-h2) !important;
+    line-height: var(--lh-h2) !important;
+}
+
+/* Titel 3 */
+html body :is(h3, .text-widget-content h3) {
+    font-size: var(--fs-h3) !important;
+    line-height: var(--lh-h3) !important;
+}
+
+/* Titel 4 */
+html body :is(h4, .text-widget-content h4) {
+    font-size: var(--fs-h4) !important;
+    line-height: var(--lh-h4) !important;
+}
+
+/* Titel 5 */
+html body :is(h5, .text-widget-content h5) {
+    font-size: var(--fs-h5) !important;
+    line-height: var(--lh-h5) !important;
+}
+
+/* Titel 6 */
+html body :is(h6, .text-widget-content h6) {
+    font-size: var(--fs-h6) !important;
+    line-height: var(--lh-h6) !important;
+}
+
+/* Lopende tekst en lijsten */
+html body .text-widget-content p,
+html body .text-widget-content li {
+    font-size: var(--fs-body) !important;
+    line-height: var(--lh-body) !important;
+}
+
+/* Inline opmaak in titels en tekst volgt de maat van de ouder */
+html body :is(h1, h2, h3, h4, h5, h6) *,
+html body .text-widget-content :is(p, li) * {
+    font-size: inherit !important;
+    line-height: inherit !important;
+}
+
+/* Tweede titelregel in lichtgroen: maak ze cursief in de builder, zonder harde return. Simvoly schrijft cursief als span met inline font-style, daarom ook die span en !important */
+:is(h1, h2, h3) :is(em, i, span[style*="font-style: italic"]) {
+    display: block;
+    color: var(--co-secondary5) !important;
+    font-style: normal !important;
+}
+
+@media (max-width: 768px) {
+    /* Tweede titelregel tot 768px: loopt door op dezelfde regel */
+    :is(h1, h2, h3) :is(em, i, span[style*="font-style: italic"]) {
+        display: inline;
+    }
+
+    /* Spatie ervoor, voor als die in de builder ontbreekt (een dubbele spatie valt weg) */
+    :is(h1, h2, h3) :is(em, i, span[style*="font-style: italic"])::before {
+        content: " ";
+    }
+}
+
+/* ===================================================== */
+/* ===== CORE ===== */
+/* ===================================================== */
+/* === MENU === */
+/* Simvoly-klassen: hier kan geen eigen klasse. Hertest na een Simvoly-update. */
+
+/* Menuknop "Eens praten?": overgang */
+.header-widget a.theme-button {
+    transition: color .2s, border-color .2s, opacity .3s;
+}
+
+/* Menuknop "Eens praten?": goud bij hover, klik, focus en op de eigen pagina */
+.header-widget a.theme-button:hover,
+.header-widget a.theme-button:focus-visible,
+.header-widget a.theme-button:active,
+.header-widget a.theme-button.is-actief {
+    border-color: var(--co-secondary1) !important;
+    color: var(--co-secondary1) !important;
+}
+
+/* Mobiel menu vanaf 1024px ipv 769px */
+@media (min-width: 769px) and (max-width: 1024px) {
+    /* Desktopheader verbergen */
+    .main-header-wrapper {
+        display: none;
+    }
+
+    /* Headerwidgets en tussenruimtes verbergen */
+    .header-row-bottom,
+    .header-row-space,
+    .header-row-top,
+    .header-widget {
+        display: none;
+    }
+
+    /* Headerwidget: stapelvolgorde en afstand */
+    .header-widget {
+        z-index: 2;
+        margin-bottom: 10px;
+    }
+
+    /* Logo blijft zichtbaar */
+    .header-widget[data-type = "headers/Logo"] {
+        display: block;
+        margin-bottom: 0;
+    }
+
+    /* Maximale logobreedte */
+    .header-widget[data-type = "headers/Logo"] img {
+        max-width: 260px;
+    }
+
+    /* Headercontainers als blok */
+    .flex-header,
+    .header-widget-container {
+        display: block;
+        width: 100%;
+        min-height: 0;
+    }
+
+    /* Headerrij: zijmarges */
+    .header-row {
+        box-sizing: border-box;
+        padding: 0 30px;
+    }
+
+    /* Header boven de inhoud */
+    .header-wrapper,
+    .header-wrapper .header-row-main {
+        z-index: 131;
+    }
+
+    /* Hoofdrij van de header: verticale ruimte */
+    .header-wrapper .header-row-main {
+        padding: 10px 0;
+    }
+
+    /* Logo in de header niet laten zweven */
+    .theme .header-wrapper .theme-logo a img {
+        float: none;
+    }
+
+    /* Mobiele balk */
+    .mobile-menu {
+        position: relative;
+        z-index: 131;
+        display: block;
+        float: left;
+        width: 100%;
+        padding: 10px 0;
+    }
+
+    /* Mobiele balk over de hero */
+    .mobile-menu.is-absolute {
+        position: absolute;
+        top: 0;
+        left: 0;
+    }
+
+    /* Logozone in de mobiele balk */
+    .mobile-menu-logo {
+        float: left;
+        width: 100%;
+    }
+
+    /* Logo in de mobiele balk niet laten zweven */
+    .theme .mobile-menu .theme-logo a img {
+        float: none;
+    }
+
+    /* Logo in de mobiele balk centreren */
+    .theme .mobile-menu-logo .theme-logo {
+        display: flex;
+        float: none;
+        align-items: center;
+        min-height: 40px;
+        text-align: center;
+    }
+
+    /* Logozone over de volle breedte */
+    .theme .theme-logo {
+        width: 100%;
+    }
+
+    /* Logolink centreren */
+    .theme .theme-logo a {
+        display: block;
+        float: none;
+        margin: 0 auto;
+    }
+
+    /* Logo-inhoud centreren */
+    .theme .theme-logo a > span,
+    .theme .theme-logo p {
+        display: block;
+        width: 100%;
+        text-align: center;
+    }
+
+    /* Burgerknop */
+    .theme .burger {
+        z-index: 999999;
+        display: block;
+        padding: 10px;
+        border-radius: 50%;
+        background: #fff;
+    }
+
+    /* Burgerknop in de mobiele balk */
+    .theme .mobile-menu .burger {
+        box-sizing: content-box;
+    }
+
+    /* Burgerlijnen zonder opsommingsteken */
+    .burger li {
+        list-style: none;
+    }
+
+    /* Middelste burgerlijn */
+    .burger .middle {
+        top: 20px;
+        width: 22px !important;
+        background: #555 !important;
+    }
+
+    /* Bovenste en onderste burgerlijn */
+    .burger .after,
+    .burger .before {
+        top: 13px;
+        width: 22px !important;
+        margin: 0 0 0 -11px;
+        background: #555 !important;
+    }
+
+    /* Onderste burgerlijn: lage specificiteit, anders geen kruisje als het menu open is */
+    :where(.burger) .after {
+        transform: translate3d(0, 14px, 0);
+    }
+
+    /* Uitschuifpaneel */
+    .mobile-header-wrapper {
+        z-index: 131;
+        display: block;
+        box-sizing: border-box;
+        padding: 30px 20px;
+    }
+
+    /* Widgets in het paneel: volle breedte */
+    .header-widget,
+    .mobile-header-wrapper .widget {
+        width: 100%;
+        white-space: normal;
+    }
+
+    /* Widgets in het paneel centreren */
+    .mobile-header-wrapper .header-widget {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        margin: 0 auto 15px;
+        text-align: center;
+    }
+
+    /* Menu in het paneel */
+    .mobile-header-wrapper .menu-widget.vertical-menu-styling {
+        float: left;
+    }
+
+    /* Menulijst in het paneel */
+    .theme .mobile-header-wrapper nav > ul {
+        overflow-y: auto;
+        box-sizing: border-box;
+        float: left;
+        width: 100%;
+        height: 100%;
+        padding: 0;
+    }
+
+    /* Menu-items in het paneel */
+    .theme .mobile-header-wrapper nav li {
+        float: left;
+        width: 100%;
+    }
+
+    /* Menu-items onder elkaar */
+    .theme .mobile-header-wrapper .mobile-column nav > ul > li {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    /* Paneel open */
+    .open .mobile-header-wrapper {
+        left: 0;
+    }
+
+    /* Overlay achter het paneel, gesloten */
+    .mobile-header-overlay {
+        z-index: -1;
+        display: none;
+    }
+
+    /* Overlay achter het paneel, open */
+    .page-layout.open .mobile-header-overlay {
+        position: fixed;
+        z-index: 130;
+        top: 0;
+        left: 0;
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+
+    /* Pagina schuift mee met het paneel */
+    .header-wrapper,
+    .mobile-menu,
+    .page-layout > .content {
+        left: 0;
+        transition: left .5s;
+    }
+
+    /* Pagina verschoven bij open paneel */
+    .open .header-wrapper,
+    .open .mobile-menu,
+    .open > .content {
+        left: 260px !important;
+    }
+
+    /* Vaste balk bij open paneel */
+    .page-layout.fixed-header-layout-floating.open .fixed-header-wrapper {
+        transform: none;
+    }
+}
+
+/* === SECTIES === */
+/* Eigen klasse .gz-sectie op het blok. Zet de padding van het blok in Simvoly op 0. Tot 480px wint een mobiele padding uit de builder (Simvoly schrijft die met id en !important). */
+
+/* Sectie: ruimte boven en onder */
+.gz-sectie {
+    padding-top: var(--sp-sectie) !important;
+    padding-bottom: var(--sp-sectie) !important;
+}
+
+/* Sectie zonder ruimte onderaan, voor een beeld dat tegen het volgende blok aansluit. Gebruik deze klasse in plaats van .gz-sectie (Simvoly bewaart één klassenaam). Zet in Simvoly ook de mobiele padding onderaan op 0. */
+.gz-sectie-onder-0 {
+    padding-top: var(--sp-sectie) !important;
+    padding-bottom: 0 !important;
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    /* Stapelen op tablet: een rij met een widget met de klasse .gz-stapel-tablet zet haar kolommen onder elkaar. Gebruik dit waar de tekstkolom op tablet onder ± 45 tekens per regel zakt */
+    .grid-content:has(> .grid-column .gz-stapel-tablet) {
+        flex-direction: column;
+        gap: calc(var(--sp-sectie) / 2);
+    }
+
+    /* Stapelen op tablet: een lege tussenkolom valt weg, de tussenruimte komt van gap */
+    .grid-content:has(> .grid-column .gz-stapel-tablet) > .grid-column-no-widgets {
+        display: none !important;
+    }
+
+    /* Stapelen op tablet: elke kolom over de volle breedte, maar maximaal 680px, zoals de herotekst */
+    .grid-content:has(> .grid-column .gz-stapel-tablet) > .grid-column {
+        width: 100% !important;
+        max-width: 680px;
+        padding-inline: 0 !important;
+    }
+
+    /* Stapelen op tablet: de kolom met tekst komt vóór het beeld */
+    .grid-content:has(> .grid-column .gz-stapel-tablet) > .grid-column:has(.textWidget) {
+        order: -1;
+    }
+
+    /* Stapelen op tablet: in een blok zonder ruimte onderaan (zoals het portret) blijft het beeld maximaal 480px breed en gecentreerd */
+    .gz-sectie-onder-0 .grid-content:has(> .grid-column .gz-stapel-tablet) > .grid-column:has(.imageWidget) {
+        max-width: 480px;
+        margin-inline: auto;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 960px) {
+    /* Stapelen op een smalle tablet: zoals .gz-stapel-tablet, maar pas onder 960px, voor rijen die op 1024px nog genoeg leesbreedte hebben. 960px volgt uit de meting van 5 december 2026 (op 1024px ± 45 tekens of meer per regel, op 820px minder). Hertest bij een andere kolomverdeling */
+    .grid-content:has(> .grid-column .gz-stapel-tablet-smal) {
+        flex-direction: column;
+        gap: calc(var(--sp-sectie) / 2);
+    }
+
+    /* Stapelen op een smalle tablet: een lege tussenkolom valt weg, de tussenruimte komt van gap */
+    .grid-content:has(> .grid-column .gz-stapel-tablet-smal) > .grid-column-no-widgets {
+        display: none !important;
+    }
+
+    /* Stapelen op een smalle tablet: elke kolom over de volle breedte, maar maximaal 680px, zoals de herotekst */
+    .grid-content:has(> .grid-column .gz-stapel-tablet-smal) > .grid-column {
+        width: 100% !important;
+        max-width: 680px;
+        padding-inline: 0 !important;
+    }
+
+    /* Stapelen op een smalle tablet: de kolom met tekst komt vóór het beeld */
+    .grid-content:has(> .grid-column .gz-stapel-tablet-smal) > .grid-column:has(.textWidget) {
+        order: -1;
+    }
+}
+
+@media (max-width: 1024px) {
+    /* Ankers op de homepage tot 1024px: Simvoly scrolt naar de bovenrand van het blok. Extra ruimte bovenaan houdt de kop vrij onder de vaste mobiele balk */
+    .content:has(> .gz-hero) > :is(.gz-sectie, .gz-sectie-onder-0):has(> .anchor-point-link) {
+        padding-top: calc(var(--sp-sectie) + 28px) !important;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Ankers op de homepage tot 768px: minder extra ruimte, want de standaardblokken hebben op telefoon al ruimte boven de kop */
+    .content:has(> .gz-hero) > .gz-sectie:has(> .anchor-point-link) {
+        padding-top: calc(var(--sp-sectie) + 12px) !important;
+    }
+}
+
+/* === KNOPPEN === */
+/* Simvoly-klassen binnen de eigen klasse .gz-tekstknop (op de widget-wrapper). Hertest na een Simvoly-update. */
+
+/* Tekstknop: niet lichter bij hover, klik of focus. De tekstkleur komt uit de knopinstelling in Simvoly (donkergroen, of Achtergrondwit op donkergroen). */
+.gz-tekstknop a.theme-button,
+.gz-tekstknop a.theme-button:hover,
+.gz-tekstknop a.theme-button:focus-visible,
+.gz-tekstknop a.theme-button:active {
+    opacity: 1 !important;
+}
+
+/* Tekstknop: ook de onderdelen niet lichter */
+.gz-tekstknop a.theme-button * {
+    opacity: 1 !important;
+}
+
+/* Tekstknop: gouden lijn onder de tekst */
+.gz-tekstknop .bold {
+    text-decoration: underline;
+    text-decoration-color: var(--co-secondary1);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+    transition: text-decoration-color .3s ease;
+}
+
+/* Tekstknop: pijltje, iets lager zodat het optisch gecentreerd staat t.o.v. de tekst */
+.gz-tekstknop .material-symbols-outlined {
+    margin-left: 7px !important;
+    transform: translate(0, .1em);
+    transition: transform .2s ease;
+}
+
+/* Tekstknop: lijn vervaagt bij hover en focus */
+.gz-tekstknop a.theme-button:hover .bold,
+.gz-tekstknop a.theme-button:focus-visible .bold {
+    text-decoration-color: transparent;
+}
+
+/* Tekstknop: pijltje schuift op bij hover en focus */
+.gz-tekstknop a.theme-button:hover .material-symbols-outlined,
+.gz-tekstknop a.theme-button:focus-visible .material-symbols-outlined {
+    transform: translate(5px, .1em);
+}
+
+@media (max-width: 1024px) {
+    /* Tekstknop tot 1024px: tikvlak van minstens 44px hoog. Als flexbox blijven label en pijl naast elkaar, ook als het label op twee regels zou breken */
+    .gz-tekstknop a.theme-button {
+        display: inline-flex !important;
+        align-items: center !important;
+        min-height: 44px !important;
+    }
+}
+
+/* === TEGENSTELLING === */
+/* Vraag links, antwoord rechts, lijnen ertussen. Eén tekstwidget met class .gz-tegenstelling: vraag en antwoord elk een alinea, antwoord cursief. Geen lege regels ertussen. */
+.gz-tegenstelling .text-widget-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: baseline;
+    border-bottom: 1px solid color-mix(in srgb, var(--co-primary) 15%, transparent);
+}
+
+/* Tegenstelling: alinea's zonder marge, lijn erboven */
+.gz-tegenstelling .text-widget-content p {
+    margin: 0 !important;
+    padding: 22px 30px 22px 0;
+    border-top: 1px solid color-mix(in srgb, var(--co-primary) 15%, transparent);
+}
+
+/* Tegenstelling: lege alinea van Simvoly verbergen */
+.gz-tegenstelling .text-widget-content p:empty {
+    display: none;
+}
+
+/* Tegenstelling: antwoord in Noto Sans cursief, zelfde grootte als de vraag */
+.gz-tegenstelling :is(em, i, span[style*="font-style: italic"]) {
+    font-family: var(--ff-body) !important;
+    font-style: italic !important;
+}
+
+@media (max-width: 768px) {
+    /* Tegenstelling tot 768px: antwoord onder de vraag */
+    .gz-tegenstelling .text-widget-content {
+        grid-template-columns: 1fr;
+    }
+
+    /* Tegenstelling tot 768px: geen lijn tussen vraag en antwoord */
+    .gz-tegenstelling .text-widget-content p:has(:is(em, i, span[style*="font-style: italic"])) {
+        padding-top: 0;
+        border-top: 0;
+    }
+}
+
+/* === QUOTES === */
+/* Testimonials-widget zonder kaart, zoals in het design. Klasse op de widget-wrapper: .gz-quote (raster) of .gz-quote-uitgelicht (grote quote). */
+/* Simvoly-klassen binnen de eigen klasse (tst-…). Hertest na een Simvoly-update. Typ de quote zonder aanhalingstekens en zonder spatie op het einde: de CSS zet ze. */
+
+/* Quote: geen kaart, schaduw of rand; geen eigen tussenruimte van Simvoly */
+:is(.gz-quote, .gz-quote-uitgelicht) .tst-card {
+    overflow: visible !important;
+    gap: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+}
+
+/* Quote: decoratief aanhalingsteken van Simvoly weg */
+:is(.gz-quote, .gz-quote-uitgelicht) .tst-quote {
+    display: none !important;
+}
+
+/* Quote: tekst in Castoro */
+:is(.gz-quote, .gz-quote-uitgelicht) .tst-text {
+    position: relative;
+    color: var(--co-primary);
+    font-family: var(--ff-h1) !important;
+}
+
+/* Quote: aanhalingsteken vooraan hangt in de marge */
+:is(.gz-quote, .gz-quote-uitgelicht) .tst-text::before {
+    position: absolute;
+    right: 100%;
+    margin-right: .05em;
+    content: "\201C";
+}
+
+/* Quote: aanhalingsteken achteraan */
+:is(.gz-quote, .gz-quote-uitgelicht) .tst-text::after {
+    content: "\201D";
+}
+
+/* Quote in het raster: lijn erboven, grootte lopende tekst */
+.gz-quote .tst-card {
+    padding-top: 32px !important;
+    border-top: 1px solid color-mix(in srgb, var(--co-primary) 15%, transparent) !important;
+}
+
+/* Quote in het raster: tekst */
+.gz-quote .tst-text {
+    font-size: var(--fs-body) !important;
+    font-style: normal !important;
+    line-height: 1.6 !important;
+}
+
+/* Uitgelichte quote: groot en cursief */
+.gz-quote-uitgelicht .tst-text {
+    font-size: var(--fs-h4) !important;
+    font-style: italic !important;
+    line-height: 1.4 !important;
+}
+
+/* Quote: afstand tot de persoon */
+:is(.gz-quote, .gz-quote-uitgelicht) .tst-person {
+    margin-top: 24px;
+}
+
+/* Quote: naam in kleine tekst */
+:is(.gz-quote, .gz-quote-uitgelicht) .tst-name {
+    color: var(--co-primary);
+    font-size: var(--fs-small) !important;
+    font-weight: var(--fw-bold);
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    /* Quoteraster op tablet, alleen op de homepage: de zes gewone quotes, in twee rijen van drie, worden twee kolommen. Steunt op de opbouw van Simvoly en op dat aantal: hertest na elke wijziging aan de quotes en na een Simvoly-update */
+    .content:has(> .gz-hero) > .gz-sectie:has(.gz-quote):has(.gz-quote-uitgelicht) {
+        display: grid;
+        grid-template-columns: 5% minmax(0, 1fr) calc(var(--sp-sectie) / 2) minmax(0, 1fr) 5%;
+    }
+
+    /* Quoteraster op tablet: sectiekop en uitgelichte quote over de volle breedte */
+    .content:has(> .gz-hero) > .gz-sectie:has(.gz-quote-uitgelicht) > .grid-content:not(:has(.gz-quote)) {
+        grid-column: 1 / -1;
+    }
+
+    /* Quoteraster op tablet: de rijen met quotes lossen op in het raster */
+    .content:has(> .gz-hero) > .gz-sectie:has(.gz-quote-uitgelicht) > .grid-content:has(.gz-quote) {
+        display: contents;
+    }
+
+    /* Quoteraster op tablet: lege tussenkolommen vallen weg, de tussenruimte komt van het raster */
+    .content:has(> .gz-hero) > .gz-sectie:has(.gz-quote-uitgelicht) > .grid-content:has(.gz-quote) > .grid-column:not(:has(.gz-quote)) {
+        display: none !important;
+    }
+
+    /* Quoteraster op tablet: elke quote staat standaard in de linkerkolom, met ruimte eronder */
+    .content:has(> .gz-hero) > .gz-sectie:has(.gz-quote-uitgelicht) > .grid-content:has(.gz-quote) > .grid-column:has(.gz-quote) {
+        grid-column: 2;
+        width: auto !important;
+        min-width: 0;
+        margin-bottom: calc(var(--sp-sectie) / 2);
+    }
+
+    /* Quoteraster op tablet: quote 2, 4 en 6 in de rechterkolom, zodat de leesvolgorde behouden blijft */
+    .content:has(> .gz-hero) > .gz-sectie:has(.gz-quote-uitgelicht) > .grid-content:nth-child(1 of .grid-content:has(.gz-quote)) > .grid-column:nth-child(even of .grid-column:has(.gz-quote)),
+    .content:has(> .gz-hero) > .gz-sectie:has(.gz-quote-uitgelicht) > .grid-content:nth-child(2 of .grid-content:has(.gz-quote)) > .grid-column:nth-child(odd of .grid-column:has(.gz-quote)) {
+        grid-column: 4;
+    }
+}
+
+/* === FOOTER === */
+/* Eigen klassen op de footerkolommen. Linkkleur in Simvoly springt terug naar de algemene linkstijl (donkergroen), daarom hier. */
+
+/* Footer: menu en telefoonnummer in Achtergrondwit, zonder onderlijning */
+:is(.gz-footer-rechts-boven, .gz-footer-links-midden) a {
+    color: var(--co-secondary4) !important;
+    text-decoration: none !important;
+    transition: color .2s;
+}
+
+/* Footer: goud bij hover en focus */
+:is(.gz-footer-rechts-boven, .gz-footer-links-midden) a:is(:hover, :focus-visible) {
+    color: var(--co-secondary1) !important;
+}
+
+/* Footermenu: de links zelf op de maat van lopende tekst */
+.gz-footer-rechts-boven .text-widget-content p > span a {
+    font-size: var(--fs-body) !important;
+}
+
+/* Footer onderaan: links ingetogen (Achtergrondwit op 70%), 16px, zonder onderlijning */
+.gz-footer-rechts-onder a {
+    color: #AEC1BC !important;
+    font-size: var(--fs-small) !important;
+    text-decoration: none !important;
+    transition: color .2s;
+}
+
+/* Footer onderaan: goud bij hover en focus */
+.gz-footer-rechts-onder a:is(:hover, :focus-visible) {
+    color: var(--co-secondary1) !important;
+}
+
+/* Footermenu's: items naast elkaar met vaste tussenruimte, een volledig item schuift door naar de volgende regel */
+:is(.gz-footer-rechts-boven, .gz-footer-rechts-onder) .text-widget-content p {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px 32px;
+}
+
+/* Footermenu's: de vaste spatie die Simvoly na elk item zet, telt niet mee */
+:is(.gz-footer-rechts-boven, .gz-footer-rechts-onder) .text-widget-content p > span {
+    font-size: 0 !important;
+}
+
+@media (max-width: 768px) {
+    /* Footermenu's tot 768px: links uitgelijnd */
+    :is(.gz-footer-rechts-boven, .gz-footer-rechts-onder) .text-widget-content p {
+        justify-content: flex-start;
+    }
+}
+
+/* === HEROS === */
+/* Hero met foto rechtsonder en verloop naar papier */
+.gz-hero {
+    --kruin: 139px;
+    --hoek: 114deg;
+    --start: 150px;
+    --lengte: clamp(200px, calc(50vw - 620px), 320px);
+    --schuif: clamp(0px, calc(1131px - 50vw), 180px);
+    /* Herofoto: bij een nieuwe foto alleen deze regel aanpassen. Volledige URL uit de map uploads, niet uit thumbnails */
+    --hero-foto: url("https://content.app-sources.com/s/184041062913618641/uploads/Fotos/goudzoeker-hero-mxa6afs4p5vr.jpg?format=webp");
+    background-image: linear-gradient(var(--hoek), var(--co-secondary4) calc(50% + var(--start)), color-mix(in srgb, var(--co-secondary4) 95.7%, transparent) calc(50% + var(--start) + var(--lengte) * .125), color-mix(in srgb, var(--co-secondary4) 84.4%, transparent) calc(50% + var(--start) + var(--lengte) * .25), color-mix(in srgb, var(--co-secondary4) 68.4%, transparent) calc(50% + var(--start) + var(--lengte) * .375), color-mix(in srgb, var(--co-secondary4) 50%, transparent) calc(50% + var(--start) + var(--lengte) * .5), color-mix(in srgb, var(--co-secondary4) 31.6%, transparent) calc(50% + var(--start) + var(--lengte) * .625), color-mix(in srgb, var(--co-secondary4) 15.6%, transparent) calc(50% + var(--start) + var(--lengte) * .75), color-mix(in srgb, var(--co-secondary4) 4.3%, transparent) calc(50% + var(--start) + var(--lengte) * .875), transparent calc(50% + var(--start) + var(--lengte))), var(--hero-foto) !important;
+    background-size: 100% 100%, auto max(100%, calc((100% - var(--kruin)) * 1.2907)) !important;
+    background-position: 0 0, calc(100% + var(--schuif)) 100% !important;
+    background-repeat: no-repeat !important;
+}
+
+@media (min-width: 1320px) {
+    /* Hero: hoogte en ruimte vanaf 1320px */
+    .gz-hero {
+        min-height: 508px;
+        padding-top: 172px !important;
+        padding-bottom: 82px !important;
+    }
+}
+
+@media (min-width: 1025px) and (max-width: 1319px) {
+    /* Hero: hoogte en ruimte van 1025 tot 1319px */
+    .gz-hero {
+        min-height: 576px;
+        padding-top: 150px !important;
+        padding-bottom: 36px !important;
+    }
+}
+
+@media (max-width: 1649px) {
+    /* Hero: verloop tot 1649px */
+    .gz-hero {
+        --hoek: 106deg;
+        --start: 140px;
+        --lengte: clamp(180px, calc(50vw - 560px), 240px);
+    }
+}
+
+@media (max-width: 1499px) {
+    /* Hero: verloop tot 1499px */
+    .gz-hero {
+        --hoek: 98deg;
+        --start: 130px;
+        --lengte: clamp(180px, calc(50vw - 510px), 240px);
+    }
+}
+
+@media (max-width: 1379px) {
+    /* Hero: verloop tot 1379px */
+    .gz-hero {
+        --hoek: 90deg;
+        --start: 125px;
+        --lengte: 180px;
+    }
+}
+
+@media (max-width: 1304px) {
+    /* Hero: verloop en foto tot 1304px */
+    .gz-hero {
+        --hoek: 90deg;
+        --start: calc(9.9% + 10px);
+        --lengte: 150px;
+        --schuif: clamp(180px, calc(703px - 40.1vw), 343px);
+    }
+}
+
+@media (max-width: 1149px) {
+    /* Hero: verloop tot 1149px */
+    .gz-hero {
+        --lengte: 120px;
+    }
+}
+
+@media (max-width: 1024px) {
+    /* Hero tot 1024px: tekst boven, foto eronder */
+    .gz-hero {
+        --band: calc(64.7vw + 60px);
+        padding-top: 110px !important;
+        padding-bottom: calc(var(--band) + 50px) !important;
+        background-image: linear-gradient(var(--co-secondary4) calc(100% - var(--band)), transparent calc(100% - var(--band))), var(--hero-foto) !important;
+        background-size: 100% 100%, 113.6% auto !important;
+        background-position: 0 0, 100% 100% !important;
+    }
+
+    /* Tekstkolom over de volle breedte, maar maximaal 680px voor een leesbare regellengte */
+    .gz-hero-tekst {
+        width: 100% !important;
+        max-width: 680px !important;
+    }
+
+    /* Lege fotokolom verbergen */
+    .gz-hero-ruimte {
+        display: none !important;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Hero tot 768px */
+    .gz-hero {
+        --band: min(120vw, 600px);
+        padding-top: 100px !important;
+        padding-bottom: calc(var(--band) + 40px) !important;
+        background-size: 100% 100%, auto max(var(--band), calc((var(--band) - 100px) * 1.2907), 88vw) !important;
+        background-position: 0 0, 70% 100% !important;
+    }
+}
+
+/* ===================================================== */
+/* ===== TIJDELIJK ===== */
+/* ===================================================== */
+/* Alleen tijdens de bouw. Haal deze sectie weg vóór de livegang. */
+
+/* Verbergen tijdens de bouw: alle tekstknoppen, het footermenu rechtsboven, plus elk blok, kolom, wrapper box of widget met de klasse .gz-onzichtbaar */
+.gz-tekstknop,
+.gz-footer-rechts-boven,
+.gz-onzichtbaar {
+    display: none !important;
+}
