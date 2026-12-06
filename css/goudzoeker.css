@@ -467,6 +467,11 @@ html body .text-widget-content :is(p, li) * {
         display: none !important;
     }
 
+    /* Stapelen op tablet: de clearfix van Simvoly (::after) telt in een flexkolom als element en zou onderaan een extra gap van ±24px geven */
+    .grid-content:has(> .grid-column .gz-stapel-tablet)::after {
+        display: none;
+    }
+
     /* Stapelen op tablet: elke kolom over de volle breedte, maar maximaal 680px, zoals de herotekst */
     .grid-content:has(> .grid-column .gz-stapel-tablet) > .grid-column {
         width: 100% !important;
@@ -498,6 +503,11 @@ html body .text-widget-content :is(p, li) * {
         display: none !important;
     }
 
+    /* Stapelen op een smalle tablet: zonder de clearfix van Simvoly, zoals bij .gz-stapel-tablet */
+    .grid-content:has(> .grid-column .gz-stapel-tablet-smal)::after {
+        display: none;
+    }
+
     /* Stapelen op een smalle tablet: elke kolom over de volle breedte, maar maximaal 680px, zoals de herotekst */
     .grid-content:has(> .grid-column .gz-stapel-tablet-smal) > .grid-column {
         width: 100% !important;
@@ -512,14 +522,14 @@ html body .text-widget-content :is(p, li) * {
 }
 
 @media (max-width: 1024px) {
-    /* Ankers op de homepage tot 1024px: Simvoly scrolt naar de bovenrand van het blok. Extra ruimte bovenaan houdt de kop vrij onder de vaste mobiele balk */
+    /* Ankers op pagina's met een hero (.gz-hero) tot 1024px: Simvoly scrolt naar de bovenrand van het blok. Extra ruimte bovenaan houdt de kop vrij onder de vaste mobiele balk */
     .content:has(> .gz-hero) > :is(.gz-sectie, .gz-sectie-onder-0):has(> .anchor-point-link) {
         padding-top: calc(var(--sp-sectie) + 28px) !important;
     }
 }
 
 @media (max-width: 768px) {
-    /* Ankers op de homepage tot 768px: minder extra ruimte, want de standaardblokken hebben op telefoon al ruimte boven de kop */
+    /* Ankers op pagina's met een hero (.gz-hero) tot 768px: minder extra ruimte, want de standaardblokken hebben op telefoon al ruimte boven de kop */
     .content:has(> .gz-hero) > .gz-sectie:has(> .anchor-point-link) {
         padding-top: calc(var(--sp-sectie) + 12px) !important;
     }
@@ -572,9 +582,9 @@ html body .text-widget-content :is(p, li) * {
 @media (max-width: 1024px) {
     /* Tekstknop tot 1024px: tikvlak van minstens 44px hoog. Als flexbox blijven label en pijl naast elkaar, ook als het label op twee regels zou breken */
     .gz-tekstknop a.theme-button {
-        display: inline-flex !important;
-        align-items: center !important;
-        min-height: 44px !important;
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
     }
 }
 
@@ -690,8 +700,22 @@ html body .text-widget-content :is(p, li) * {
     font-weight: var(--fw-bold);
 }
 
+@media (max-width: 768px) {
+    /* Uitgelichte quote op telefoon: alle quotes staan onder elkaar, dus krijgt ze dezelfde opmaak als de gewone quotes */
+    .gz-quote-uitgelicht .tst-card {
+        padding-top: 32px !important;
+        border-top: 1px solid color-mix(in srgb, var(--co-primary) 15%, transparent) !important;
+    }
+
+    .gz-quote-uitgelicht .tst-text {
+        font-size: var(--fs-body) !important;
+        font-style: normal !important;
+        line-height: 1.6 !important;
+    }
+}
+
 @media (min-width: 769px) and (max-width: 1024px) {
-    /* Quoteraster op tablet, alleen op de homepage: de zes gewone quotes, in twee rijen van drie, worden twee kolommen. Steunt op de opbouw van Simvoly en op dat aantal: hertest na elke wijziging aan de quotes en na een Simvoly-update */
+    /* Quoteraster op tablet, op elke pagina met een hero (.gz-hero) en een uitgelichte quote: de zes gewone quotes, in twee rijen van drie, worden twee kolommen. Steunt op de opbouw van Simvoly en op dat aantal: hertest na elke wijziging aan de quotes en na een Simvoly-update */
     .content:has(> .gz-hero) > .gz-sectie:has(.gz-quote):has(.gz-quote-uitgelicht) {
         display: grid;
         grid-template-columns: 5% minmax(0, 1fr) calc(var(--sp-sectie) / 2) minmax(0, 1fr) 5%;
@@ -705,6 +729,28 @@ html body .text-widget-content :is(p, li) * {
     /* Quoteraster op tablet: de rijen met quotes lossen op in het raster */
     .content:has(> .gz-hero) > .gz-sectie:has(.gz-quote-uitgelicht) > .grid-content:has(.gz-quote) {
         display: contents;
+    }
+
+    /* Quoteraster op tablet: de sectiekop staat boven de uitgelichte quote. Naast elkaar breekt de kop over drie regels */
+    .content:has(> .gz-hero) > .gz-sectie:has(.gz-quote-uitgelicht) > .grid-content:has(.gz-quote-uitgelicht) {
+        flex-direction: column;
+        gap: calc(var(--sp-sectie) / 2);
+    }
+
+    /* Quoteraster op tablet: zonder de clearfix van Simvoly, die anders een extra gap onder de quote geeft */
+    .content:has(> .gz-hero) > .gz-sectie:has(.gz-quote-uitgelicht) > .grid-content:has(.gz-quote-uitgelicht)::after {
+        display: none;
+    }
+
+    /* Quoteraster op tablet: de lege tussenkolom naast de kop valt weg */
+    .content:has(> .gz-hero) > .gz-sectie:has(.gz-quote-uitgelicht) > .grid-content:has(.gz-quote-uitgelicht) > .grid-column-no-widgets {
+        display: none !important;
+    }
+
+    /* Quoteraster op tablet: kop en uitgelichte quote over de volle breedte, met hoogstens 680px voor de leesbaarheid */
+    .content:has(> .gz-hero) > .gz-sectie:has(.gz-quote-uitgelicht) > .grid-content:has(.gz-quote-uitgelicht) > .grid-column {
+        width: auto !important;
+        max-width: 680px;
     }
 
     /* Quoteraster op tablet: lege tussenkolommen vallen weg, de tussenruimte komt van het raster */
