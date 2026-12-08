@@ -501,10 +501,15 @@ html body .text-widget-content :is(p, li) * {
 }
 
 @media (min-width: 769px) and (max-width: 1024px) {
-    /* Stapelen op tablet: een rij met een widget met de klasse .gz-stapel-tablet zet haar kolommen onder elkaar. Gebruik dit waar de tekstkolom op tablet onder ± 45 tekens per regel zakt */
+    /* Stapelen op tablet: een rij met een widget met de klasse .gz-stapel-tablet zet haar kolommen onder elkaar. Gebruik dit waar de tekstkolom op tablet onder ± 45 tekens per regel zakt. Tussen de kolommen --sp-sectie, zoals op telefoon: meer dan tussen kop en tekst, zodat tekst en beeld als twee blokken lezen */
     .grid-content:has(> .grid-column .gz-stapel-tablet) {
         flex-direction: column;
-        gap: calc(var(--sp-sectie) / 2);
+        gap: var(--sp-sectie);
+    }
+
+    /* Stapelen op tablet: de tussenruimte komt van gap. De marge die een widget in Simvoly bovenaan zijn kolom heeft (in procent, voor de uitlijning naast elkaar), valt weg */
+    .grid-content:has(> .grid-column .gz-stapel-tablet) > .grid-column > .widget-row:nth-child(1 of .widget-row) > .widget {
+        margin-top: 0 !important;
     }
 
     /* Stapelen op tablet: een lege tussenkolom valt weg, de tussenruimte komt van gap */
@@ -540,7 +545,12 @@ html body .text-widget-content :is(p, li) * {
     /* Stapelen op een smalle tablet: zoals .gz-stapel-tablet, maar pas onder 960px, voor rijen die op 1024px nog genoeg leesbreedte hebben. 960px volgt uit de meting van 5 december 2026 (op 1024px ± 45 tekens of meer per regel, op 820px minder). Hertest bij een andere kolomverdeling */
     .grid-content:has(> .grid-column .gz-stapel-tablet-smal) {
         flex-direction: column;
-        gap: calc(var(--sp-sectie) / 2);
+        gap: var(--sp-sectie);
+    }
+
+    /* Stapelen op een smalle tablet: zonder de marge bovenaan de kolom, zoals bij .gz-stapel-tablet */
+    .grid-content:has(> .grid-column .gz-stapel-tablet-smal) > .grid-column > .widget-row:nth-child(1 of .widget-row) > .widget {
+        margin-top: 0 !important;
     }
 
     /* Stapelen op een smalle tablet: een lege tussenkolom valt weg, de tussenruimte komt van gap */
@@ -568,7 +578,28 @@ html body .text-widget-content :is(p, li) * {
 
 /* Weg als gestapeld: een kolom met de klasse .gz-weg-gestapeld verdwijnt zodra haar rij onder elkaar komt te staan. Bedoeld voor een decoratief beeld dat onder de tekst niets meer toevoegt, zoals de stapstenen bij de CTA. Simvoly stapelt tot en met 768px; .gz-stapel-tablet en .gz-stapel-tablet-smal stapelen ook op tablet (tot 1024 en 960px) */
 @media (max-width: 768px) {
+    /* Stapelen op telefoon (Simvoly stapelt tot en met 768px). Simvoly geeft een kolom met verticale uitlijning in het midden (justify-center) 15px padding boven en onder, andere kolommen niet. Daardoor was de ruimte onderaan het blok 48 of 63px, en tussen gestapelde kolommen 20 of 50px. Nu: geen kolompadding, en tussen de kolommen --sp-sectie */
+    .content > :is(.gz-sectie, .gz-sectie-onder-0) > .grid-content > .grid-column.justify-center {
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+    }
+
+    /* Stapelen op telefoon: de lege tussenkolom van Simvoly (20px) wordt de tussenruimte. Niet in het blok met quotes: daar staat de tussenkolom tussen kop en eerste quote, en de quotes hebben hun eigen ruimte (zie QUOTES) */
+    .content > :is(.gz-sectie, .gz-sectie-onder-0):not(:has(.gz-quote-uitgelicht)) > .grid-content > .grid-column-no-widgets {
+        padding-top: var(--sp-sectie) !important;
+    }
+
+    /* Stapelen op telefoon: de marge die een widget in Simvoly bovenaan zijn kolom heeft (in procent, voor de uitlijning naast elkaar), valt weg */
+    .content > :is(.gz-sectie, .gz-sectie-onder-0) > .grid-content > .grid-column > .widget-row:nth-child(1 of .widget-row) > .widget {
+        margin-top: 0 !important;
+    }
+
     .gz-weg-gestapeld {
+        display: none !important;
+    }
+
+    /* Weg als gestapeld: ook de lege tussenkolom van Simvoly ervoor valt weg. Anders blijft onderaan het blok ±35px extra ruimte staan (gemeten bij de CTA, 8 december 2026) */
+    .grid-column-no-widgets:has(+ .gz-weg-gestapeld) {
         display: none !important;
     }
 }
@@ -586,16 +617,16 @@ html body .text-widget-content :is(p, li) * {
 }
 
 @media (max-width: 1024px) {
-    /* Ankers op pagina's met een hero (.gz-hero) tot 1024px: Simvoly scrolt naar de bovenrand van het blok. Extra ruimte bovenaan houdt de kop vrij onder de vaste mobiele balk */
-    .content:has(> .gz-hero) > :is(.gz-sectie, .gz-sectie-onder-0):has(> .anchor-point-link) {
-        padding-top: calc(var(--sp-sectie) + 28px) !important;
+    /* Ankers op pagina's met een hero (.gz-hero) tot 1024px: Simvoly scrolt naar het anker (a.anchor-point-link, absoluut bovenaan het blok), en de vaste mobiele balk valt dan over de kop. Het anker staat daarom 28px hoger, zodat de kop vrij onder de balk landt. Zo blijft de ruimte boven en onder het blok gelijk. Vroeger kreeg het blok daarvoor extra padding bovenaan (getest 8 december 2026: Simvoly scrolt met JavaScript naar de positie van het anker; scroll-margin en scroll-padding werken niet) */
+    .content:has(> .gz-hero) > :is(.gz-sectie, .gz-sectie-onder-0) > .anchor-point-link {
+        top: -28px !important;
     }
 }
 
 @media (max-width: 768px) {
-    /* Ankers op pagina's met een hero (.gz-hero) tot 768px: minder extra ruimte, want de standaardblokken hebben op telefoon al ruimte boven de kop */
-    .content:has(> .gz-hero) > .gz-sectie:has(> .anchor-point-link) {
-        padding-top: calc(var(--sp-sectie) + 12px) !important;
+    /* Ankers tot 768px: minder verschuiving, dezelfde landingsplek van de kop als voorheen */
+    .content:has(> .gz-hero) > :is(.gz-sectie, .gz-sectie-onder-0) > .anchor-point-link {
+        top: -12px !important;
     }
 }
 
@@ -774,7 +805,24 @@ html body .text-widget-content :is(p, li) * {
     font-weight: var(--fw-bold);
 }
 
+@media (max-width: 1024px) {
+    /* Quotes onder elkaar of in twee kolommen: zonder de marge van Simvoly boven elke quote. Die staat in procent van de kolombreedte en gaf tot 1024px 48 tot 114px tussen persoon en lijn, verschillend per quote en per breedte. De ruimte komt hieronder per breedte */
+    .gz-sectie:has(.gz-quote-uitgelicht) .gz-quote {
+        margin-top: 0 !important;
+    }
+}
+
 @media (max-width: 768px) {
+    /* Quotes onder elkaar: zonder de lege tussenkolommen van Simvoly (elk 20px) */
+    .gz-sectie:has(.gz-quote-uitgelicht) > .grid-content:has(.gz-quote) > .grid-column-no-widgets {
+        display: none !important;
+    }
+
+    /* Quotes onder elkaar: overal 48px tussen de persoon en de lijn van de volgende quote. Dat is anderhalf keer de 32px onder de lijn, zodat de lijn bij de quote eronder hoort, en ongeveer de ruimte op desktop (50px op 1440px) */
+    .gz-sectie:has(.gz-quote-uitgelicht) > .grid-content:has(.gz-quote) > .grid-column:has(.gz-quote) {
+        margin-top: 48px;
+    }
+
     /* Uitgelichte quote op telefoon: alle quotes staan onder elkaar, dus krijgt ze dezelfde opmaak als de gewone quotes */
     .gz-quote-uitgelicht .tst-card {
         padding-top: 32px !important;
@@ -834,12 +882,12 @@ html body .text-widget-content :is(p, li) * {
         display: none !important;
     }
 
-    /* Quoteraster op tablet: elke quote staat standaard in de linkerkolom, met ruimte eronder */
+    /* Quoteraster op tablet: elke quote staat standaard in de linkerkolom, met 48px erboven, zoals op telefoon. Erboven en niet eronder: zo komt er onderaan het blok niets bij. In een rij met een kortere en een langere quote staan de lijnen gelijk, dus onder de kortere komt meer ruimte */
     .content:has(> .gz-hero) > .gz-sectie:has(.gz-quote-uitgelicht) > .grid-content:has(.gz-quote) > .grid-column:has(.gz-quote) {
         grid-column: 2;
         width: auto !important;
         min-width: 0;
-        margin-bottom: calc(var(--sp-sectie) / 2);
+        margin-top: 48px;
     }
 
     /* Quoteraster op tablet: quote 2, 4 en 6 in de rechterkolom, zodat de leesvolgorde behouden blijft */
