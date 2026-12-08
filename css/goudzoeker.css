@@ -64,12 +64,12 @@
     --br-button: 999px;
     /* BEWEGING */
     /* Eén bewegingstaal voor de hele site (zie goudzoeker.js): een element verschijnt één keer, met een fade en een kleine verschuiving */
-    --mv-duur: .8s;
+    --mv-duur: .6s;
     --mv-ease: cubic-bezier(.2, .7, .2, 1);
     --mv-afstand: 8px;
-    /* Tussen twee rijen, en tussen een vraag en haar antwoord: de pauze voor de clou. Bij de tegenstelling op Home staat de volledige reeks er na ±2,9 s (keuze van Stefaan, 8 december 2026) */
-    --mv-rij: .8s;
-    --mv-clou: .5s;
+    /* Tussen twee rijen, en tussen een vraag en haar antwoord: de pauze voor de clou. Bij de tegenstelling op Home staat de volledige reeks er na ±2,2 s: een derde sneller dan de eerste keuze van ±2,9 s (keuze van Stefaan, 8 december 2026) */
+    --mv-rij: .6s;
+    --mv-clou: .375s;
 }
 
 @media (max-width: 1024px) {
