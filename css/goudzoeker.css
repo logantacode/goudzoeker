@@ -616,17 +616,15 @@ html body .text-widget-content :is(p, li) * {
     }
 }
 
-@media (max-width: 1024px) {
-    /* Ankers op pagina's met een hero (.gz-hero) tot 1024px: Simvoly scrolt naar het anker (a.anchor-point-link, absoluut bovenaan het blok), en de vaste mobiele balk valt dan over de kop. Het anker staat daarom 28px hoger, zodat de kop vrij onder de balk landt. Zo blijft de ruimte boven en onder het blok gelijk. Vroeger kreeg het blok daarvoor extra padding bovenaan (getest 8 december 2026: Simvoly scrolt met JavaScript naar de positie van het anker; scroll-margin en scroll-padding werken niet) */
-    .content:has(> .gz-hero) > :is(.gz-sectie, .gz-sectie-onder-0) > .anchor-point-link {
-        top: -28px !important;
-    }
+/* Ankers: Simvoly scrolt met JavaScript naar het anker (a.anchor-point-link, absoluut bovenaan het blok), dus de bovenrand van het blok komt tegen de bovenrand van het venster, onder de vaste balk. Het anker staat daarom hoger, zodat de inhoud van het blok op een vaste plek onder de balk landt: op 128px van boven (balk op desktop 104px, plus 24px). De ruimte boven en onder het blok blijft zo gelijk. Getest 8 december 2026: scroll-margin en scroll-padding werken niet bij Simvoly. Vroeger kreeg het blok tot 1024px extra padding bovenaan, en op desktop viel de kop half onder de balk */
+.content > :is(.gz-sectie, .gz-sectie-onder-0) > .anchor-point-link {
+    top: calc(var(--sp-sectie) - 128px) !important;
 }
 
-@media (max-width: 768px) {
-    /* Ankers tot 768px: minder verschuiving, dezelfde landingsplek van de kop als voorheen */
-    .content:has(> .gz-hero) > :is(.gz-sectie, .gz-sectie-onder-0) > .anchor-point-link {
-        top: -12px !important;
+@media (max-width: 1024px) {
+    /* Ankers tot 1024px: de mobiele balk is 62 tot 70px hoog. De inhoud landt op 90px van boven */
+    .content > :is(.gz-sectie, .gz-sectie-onder-0) > .anchor-point-link {
+        top: calc(var(--sp-sectie) - 90px) !important;
     }
 }
 
