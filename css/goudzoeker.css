@@ -53,11 +53,23 @@
     --lh-h6: 1.4em;
     /* SPATIËRING */
     /* Ruimte boven en onder een sectie: vast binnen grenzen, i.p.v. Simvoly's padding die meegroeit met het venster */
-    --sp-sectie: clamp(48px, 4vw, 80px);
+    --sp-sectie: clamp(48px, 5.5vw, 96px);
+    /* Hoogte van de golf (Simvoly-vormscheiding): de svg heeft viewBox 1920 x 60 en schaalt mee met de breedte, dus 1/32 van de breedte */
+    --golf: calc(100vw / 32);
+    /* Witruimte tussen een golf en de dichtste inhoud erboven en eronder, vanaf 1025px. Gemeten tot op de lijn van de golf, niet tot de rand van het blok */
+    --sp-golf: 100px;
     /* BORDER RADIUS */
     --br-block: 30px;
     --br-field: 60px;
     --br-button: 999px;
+    /* BEWEGING */
+    /* Eén bewegingstaal voor de hele site (zie goudzoeker.js): een element verschijnt één keer, met een fade en een kleine verschuiving */
+    --mv-duur: .8s;
+    --mv-ease: cubic-bezier(.2, .7, .2, 1);
+    --mv-afstand: 8px;
+    /* Tussen twee rijen, en tussen een vraag en haar antwoord: de pauze voor de clou. Bij de tegenstelling op Home staat de volledige reeks er na ±2,9 s (keuze van Stefaan, 8 december 2026) */
+    --mv-rij: .8s;
+    --mv-clou: .5s;
 }
 
 @media (max-width: 1024px) {
@@ -449,6 +461,39 @@ html body .text-widget-content :is(p, li) * {
     padding-bottom: var(--sp-sectie) !important;
 }
 
+/* Sectie met een golf bovenaan of onderaan (vormscheiding in Simvoly): de golf ligt over de padding, dus komt de golfhoogte erbij. Tot 1024px. Vanaf 1025px: zie het blok hieronder. Steunt op de Simvoly-klassen divider-box-top en divider-box-bottom: hertest na een Simvoly-update */
+.gz-sectie:has(> .divider-box-top) {
+    padding-top: calc(var(--sp-sectie) + var(--golf)) !important;
+}
+
+.gz-sectie:has(> .divider-box-bottom) {
+    padding-bottom: calc(var(--sp-sectie) + var(--golf)) !important;
+}
+
+@media (min-width: 1025px) {
+    /* Ruimte rond de golven vanaf 1025px: --sp-golf (100px) tussen de lijn van de golf en de dichtste inhoud, aan beide kanten. De golf schaalt mee met het venster, de inhoud niet; daarom een deel van --golf erbij of eraf. De factoren zijn gemeten op Home van 1025 tot 2560px (8 december 2026, ±3px). Hertest bij een andere vorm van de golf of als de inhoud naast een golf anders staat */
+
+    /* Sectie met een golf bovenaan (de footer): de golf zakt naar rechts, waar het menu staat */
+    .gz-sectie:has(> .divider-box-top) {
+        padding-top: calc(var(--sp-golf) + var(--golf) * .74) !important;
+    }
+
+    /* Sectie met een golf onderaan, zoals de hero */
+    .gz-sectie:has(> .divider-box-bottom) {
+        padding-bottom: calc(var(--sp-golf) + var(--golf) * .7) !important;
+    }
+
+    /* Sectie direct onder de golf van de hero: de golf zakt naar rechts, en hoe breder het venster, hoe dieper de golf onder de inhoud staat */
+    .gz-hero:has(> .divider-box-bottom) + .gz-sectie {
+        padding-top: calc(var(--sp-golf) - clamp(0px, (100vw - 1200px) * .055, 30px)) !important;
+    }
+
+    /* Laatste sectie van de pagina, boven de golf van de footer: de golf staat links hoog, waar de knop staat */
+    .page-layout:has(.page-footer > .gz-sectie > .divider-box-top) .content-wrapper > .content > .gz-sectie:last-child {
+        padding-bottom: calc(var(--sp-golf) - var(--golf) * .11) !important;
+    }
+}
+
 /* Sectie zonder ruimte onderaan, voor een beeld dat tegen het volgende blok aansluit. Gebruik deze klasse in plaats van .gz-sectie (Simvoly bewaart één klassenaam). Zet in Simvoly ook de mobiele padding onderaan op 0. */
 .gz-sectie-onder-0 {
     padding-top: var(--sp-sectie) !important;
@@ -521,6 +566,25 @@ html body .text-widget-content :is(p, li) * {
     }
 }
 
+/* Weg als gestapeld: een kolom met de klasse .gz-weg-gestapeld verdwijnt zodra haar rij onder elkaar komt te staan. Bedoeld voor een decoratief beeld dat onder de tekst niets meer toevoegt, zoals de stapstenen bij de CTA. Simvoly stapelt tot en met 768px; .gz-stapel-tablet en .gz-stapel-tablet-smal stapelen ook op tablet (tot 1024 en 960px) */
+@media (max-width: 768px) {
+    .gz-weg-gestapeld {
+        display: none !important;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .grid-content:has(> .grid-column .gz-stapel-tablet) > .gz-weg-gestapeld {
+        display: none !important;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 960px) {
+    .grid-content:has(> .grid-column .gz-stapel-tablet-smal) > .gz-weg-gestapeld {
+        display: none !important;
+    }
+}
+
 @media (max-width: 1024px) {
     /* Ankers op pagina's met een hero (.gz-hero) tot 1024px: Simvoly scrolt naar de bovenrand van het blok. Extra ruimte bovenaan houdt de kop vrij onder de vaste mobiele balk */
     .content:has(> .gz-hero) > :is(.gz-sectie, .gz-sectie-onder-0):has(> .anchor-point-link) {
@@ -560,23 +624,16 @@ html body .text-widget-content :is(p, li) * {
     transition: text-decoration-color .3s ease;
 }
 
-/* Tekstknop: pijltje, iets lager zodat het optisch gecentreerd staat t.o.v. de tekst */
+/* Tekstknop: pijltje, iets lager zodat het optisch gecentreerd staat t.o.v. de tekst. Het beweegt niet bij hover: alleen de lijn verandert (proef 8 december 2026) */
 .gz-tekstknop .material-symbols-outlined {
     margin-left: 7px !important;
     transform: translate(0, .1em);
-    transition: transform .2s ease;
 }
 
 /* Tekstknop: lijn vervaagt bij hover en focus */
 .gz-tekstknop a.theme-button:hover .bold,
 .gz-tekstknop a.theme-button:focus-visible .bold {
     text-decoration-color: transparent;
-}
-
-/* Tekstknop: pijltje schuift op bij hover en focus */
-.gz-tekstknop a.theme-button:hover .material-symbols-outlined,
-.gz-tekstknop a.theme-button:focus-visible .material-symbols-outlined {
-    transform: translate(5px, .1em);
 }
 
 @media (max-width: 1024px) {
@@ -607,6 +664,20 @@ html body .text-widget-content :is(p, li) * {
 /* Tegenstelling: lege alinea van Simvoly verbergen */
 .gz-tegenstelling .text-widget-content p:empty {
     display: none;
+}
+
+/* Tegenstelling: verschijnen als ze in beeld komt, rij per rij, eerst de vraag en dan het antwoord. goudzoeker.js zet de tekst van elke alinea in een span .gz-verschijn, zodat alleen de tekst beweegt en de lijnen blijven staan. Alleen als het script de klasse gz-beweging op <html> zette: zonder script staat alles er gewoon */
+.gz-beweging .gz-tegenstelling .gz-verschijn {
+    display: block;
+    opacity: 0;
+    transform: translateX(calc(var(--mv-afstand) * -1));
+}
+
+.gz-beweging .gz-tegenstelling.is-zichtbaar .gz-verschijn {
+    opacity: 1;
+    transform: none;
+    transition: opacity var(--mv-duur) var(--mv-ease), transform var(--mv-duur) var(--mv-ease);
+    transition-delay: calc(var(--rij) * var(--mv-rij) + var(--clou) * var(--mv-clou));
 }
 
 /* Tegenstelling: antwoord in Noto Sans cursief, zelfde grootte als de vraag */
@@ -655,17 +726,17 @@ html body .text-widget-content :is(p, li) * {
     font-family: var(--ff-h1) !important;
 }
 
-/* Quote: aanhalingsteken vooraan hangt in de marge */
+/* Quote: alleen een openingsteken, in goud, als markering en niet als leesteken. Geen slotteken: dat zou midden in de tekst vallen en de blik naar het laatste woord trekken. Decoratief, dus het lagere contrast op salie stoort niet.
+   Maat: --q-teken (Titel 4, bij de uitgelichte quote Titel 3). De bovenkant van het teken staat gelijk met de hoofdletterhoogte van de quote: --q-tekst is de lettergrootte van de quote, .7 de hoofdletterhoogte en .72em de bovenkant van het aanhalingsteken in Castoro (gemeten 8 december 2026). line-height 0: het grotere teken maakt de regel niet hoger.
+   Het teken hangt in de marge: de negatieve marge is de breedte van het teken (.42em) plus .05em lucht, zodat de tekst zelf op de rand van de kolom begint */
 :is(.gz-quote, .gz-quote-uitgelicht) .tst-text::before {
-    position: absolute;
-    right: 100%;
     margin-right: .05em;
+    margin-left: -.47em;
+    color: var(--co-secondary1);
+    font-size: var(--q-teken, var(--fs-h4));
+    line-height: 0;
+    vertical-align: calc(var(--q-tekst) * .7 - .72em);
     content: "\201C";
-}
-
-/* Quote: aanhalingsteken achteraan */
-:is(.gz-quote, .gz-quote-uitgelicht) .tst-text::after {
-    content: "\201D";
 }
 
 /* Quote in het raster: lijn erboven, grootte lopende tekst */
@@ -676,6 +747,7 @@ html body .text-widget-content :is(p, li) * {
 
 /* Quote in het raster: tekst */
 .gz-quote .tst-text {
+    --q-tekst: var(--fs-body);
     font-size: var(--fs-body) !important;
     font-style: normal !important;
     line-height: 1.6 !important;
@@ -683,6 +755,8 @@ html body .text-widget-content :is(p, li) * {
 
 /* Uitgelichte quote: groot en cursief */
 .gz-quote-uitgelicht .tst-text {
+    --q-tekst: var(--fs-h4);
+    --q-teken: var(--fs-h3);
     font-size: var(--fs-h4) !important;
     font-style: italic !important;
     line-height: 1.4 !important;
@@ -708,6 +782,8 @@ html body .text-widget-content :is(p, li) * {
     }
 
     .gz-quote-uitgelicht .tst-text {
+        --q-tekst: var(--fs-body);
+        --q-teken: var(--fs-h4);
         font-size: var(--fs-body) !important;
         font-style: normal !important;
         line-height: 1.6 !important;
@@ -773,6 +849,12 @@ html body .text-widget-content :is(p, li) * {
     }
 }
 
+/* === BEELDEN === */
+/* Simvoly vergroot een beeld met een link automatisch bij hover (klasse scale-on-hover, op het img). Uitzetten kan alleen met CSS, volgens Simvoly-support (8 december 2026). Beweging op de site blijft subtiel */
+.image-box.scale-on-hover img {
+    transform: none !important;
+}
+
 /* === FOOTER === */
 /* Eigen klassen op de footerkolommen. Linkkleur in Simvoly springt terug naar de algemene linkstijl (donkergroen), daarom hier. */
 
@@ -786,6 +868,11 @@ html body .text-widget-content :is(p, li) * {
 /* Footer: goud bij hover en focus */
 :is(.gz-footer-rechts-boven, .gz-footer-links-midden) a:is(:hover, :focus-visible) {
     color: var(--co-secondary1) !important;
+}
+
+/* Footer: Simvoly zet de paletkleur op een span binnen de link (zoals bij het telefoonnummer). Die span volgt de kleur van de link, zodat ook hij goud wordt */
+:is(.gz-footer-rechts-boven, .gz-footer-links-midden) a span {
+    color: inherit !important;
 }
 
 /* Footermenu: de links zelf op de maat van lopende tekst */
@@ -819,10 +906,163 @@ html body .text-widget-content :is(p, li) * {
     font-size: 0 !important;
 }
 
-@media (max-width: 768px) {
-    /* Footermenu's tot 768px: links uitgelijnd */
+/* Footer: de lege span die Simvoly vóór de links onderaan zet, telt in de flexbox als item en geeft een tussenruimte vooraan */
+.gz-footer-rechts-onder .text-widget-content p > span:empty {
+    display: none;
+}
+
+/* Footerlogo: vaste maat, 33,6px hoog (70% van de eerdere 48px, keuze van Stefaan 8 december 2026), op elke breedte, links uitgelijnd. Simvoly laat een beeld meeschalen met zijn kolom en centreert het; de verhouding 19% is die van het logobestand (1000 x 190) */
+.gz-footer-links-boven .image-box {
+    width: calc(33.6px / .19);
+    max-width: 100% !important;
+    margin-right: auto !important;
+    margin-left: 0 !important;
+}
+
+.gz-footer-links-boven .widget-preserving-ratio-outer {
+    padding-bottom: 19% !important;
+}
+
+@media (min-width: 900px) {
+    /* Footer vanaf 900px: logo en menu, en naam en tekstknop staan op dezelfde basislijn. Simvoly zet een marge in % op de widgets; die groeit mee met de breedte en schuift de kolommen uit lijn. Ook de verticale uitlijning van de kolommen in Simvoly staat hier vast op boven, anders verschuift het logo als de rij hoger wordt */
+    :is(.gz-footer-links-boven, .gz-footer-rechts-boven, .gz-footer-links-midden, .gz-footer-rechts-midden) {
+        justify-content: flex-start !important;
+    }
+
+    :is(.gz-footer-links-boven, .gz-footer-rechts-boven, .gz-footer-links-midden, .gz-footer-rechts-midden) .widget {
+        margin-top: 0 !important;
+    }
+
+    /* Footer: de letters van het logo staan op 74% van de beeldhoogte (gemeten in het logobestand, 8 december 2026). De basislijn van het menu ligt 27px onder de bovenrand van de kolom (lopende tekst van 18px met regelhoogte 1,7, gemeten). translateY in % rekent met de hoogte van het logo zelf */
+    .gz-footer-links-boven .image-box {
+        transform: translateY(calc(27px - 74%));
+    }
+
+    /* Footer: tweede rij 30px onder de eerste */
+    .grid-content:has(> .gz-footer-links-midden) {
+        margin-top: 30px;
+    }
+}
+
+@media (min-width: 1025px) {
+    /* Footer vanaf 1025px: de basislijn van het label van de tekstknop ligt 9,5px hoger dan die van de naam (gemeten op het label, niet op het pijltje) */
+    .gz-footer-rechts-midden .gz-tekstknop {
+        transform: translateY(9.5px);
+    }
+}
+
+@media (min-width: 900px) and (max-width: 1024px) {
+    /* Footer van 900 tot 1024px: de tekstknop heeft hier een tikvlak van 44px, met het label in het midden. De basislijn van het label ligt daardoor 1,7px lager dan die van de naam (gemeten op het label, niet op het pijltje) */
+    .gz-footer-rechts-midden .gz-tekstknop {
+        transform: translateY(-1.7px);
+    }
+}
+
+@media (max-width: 899px) {
+    /* Footer tot 899px: alles onder elkaar, in deze volgorde: logo, menu, Doe de goudscan, naam en nummer, lijn, algemene voorwaarden en privacy, copyright. De rijen van Simvoly lossen op (display: contents), zodat de kolommen van alle rijen samen herschikt kunnen worden */
+    .page-footer > .gz-sectie {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .page-footer > .gz-sectie > .grid-content {
+        display: contents;
+    }
+
+    /* De clearfix van Simvoly (::before en ::after) telt in een flexbox als item. Zonder deze regel komen die lege items vóór het logo en schuift alles naar beneden */
+    .page-footer > .gz-sectie::before,
+    .page-footer > .gz-sectie::after,
+    .page-footer > .gz-sectie > .grid-content::before,
+    .page-footer > .gz-sectie > .grid-content::after {
+        display: none !important;
+    }
+
+    /* Footer tot 899px: elke kolom zo breed als de inhoud van een gewone sectie (90%), zonder de verticale uitlijning van Simvoly */
+    .page-footer > .gz-sectie .grid-column {
+        width: 90% !important;
+        max-width: 1200px;
+        margin-inline: auto;
+        padding-inline: 0 !important;
+        justify-content: flex-start !important;
+    }
+
+    .page-footer > .gz-sectie .grid-column-no-widgets {
+        display: none !important;
+    }
+
+    .page-footer > .gz-sectie .widget {
+        margin-top: 0 !important;
+    }
+
+    .gz-footer-links-boven {
+        order: 1;
+    }
+
+    .gz-footer-rechts-boven {
+        order: 2;
+    }
+
+    .gz-footer-rechts-midden {
+        order: 3;
+    }
+
+    .gz-footer-links-midden {
+        order: 4;
+    }
+
+    /* De kolom met de scheidingslijn heeft geen eigen klasse */
+    .page-footer > .gz-sectie .grid-column:not([class*="gz-footer"]) {
+        order: 5;
+    }
+
+    .gz-footer-rechts-onder {
+        order: 6;
+    }
+
+    .gz-footer-links-onder {
+        order: 7;
+    }
+
+    /* Footer tot 899px, ruimte: ±32px zichtbare witruimte tussen groepen (logo, menu, naam, lijn, juridische links). Doe de goudscan hoort bij het menu: zijn basislijn staat even ver onder de laatste menuregel als twee menuregels van elkaar. Copyright volgt op ±16px. Gemeten van tekst tot tekst, niet van kolomrand tot kolomrand; de marges compenseren de witruimte in de widgets van Simvoly (8 december 2026) */
+    .page-footer .gz-footer-rechts-boven {
+        margin-top: 24px;
+    }
+
+    .page-footer .gz-footer-rechts-midden {
+        margin-top: -8px;
+    }
+
+    .page-footer .gz-footer-links-midden {
+        margin-top: 14px;
+    }
+
+    .page-footer > .gz-sectie .grid-column:not([class*="gz-footer"]) {
+        margin-top: 3px;
+    }
+
+    .page-footer .gz-footer-rechts-onder {
+        margin-top: 15px;
+    }
+
+    /* Footer tot 899px: alles links uitgelijnd */
     :is(.gz-footer-rechts-boven, .gz-footer-rechts-onder) .text-widget-content p {
         justify-content: flex-start;
+        text-align: left !important;
+    }
+
+    .gz-footer-rechts-midden .gz-tekstknop .main-widget-content > div {
+        text-align: left !important;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Footer tot 768px: lopende tekst is hier 17px en de scheidingslijn van Simvoly staat anders, dus andere marges voor dezelfde zichtbare ruimte (gemeten) */
+    .page-footer .gz-footer-rechts-midden {
+        margin-top: -6px;
+    }
+
+    .page-footer .gz-footer-rechts-onder {
+        margin-top: 6px;
     }
 }
 
@@ -843,20 +1083,20 @@ html body .text-widget-content :is(p, li) * {
 }
 
 @media (min-width: 1320px) {
-    /* Hero: hoogte en ruimte vanaf 1320px */
+    /* Hero: hoogte en ruimte vanaf 1320px. Onderaan --sp-golf boven de lijn van de golf, zoals bij .gz-sectie met een golf onderaan. De min-height houdt de hero samen minstens 762px hoog, zoals vroeger, maar telt de padding mee: anders komt er extra ruimte boven de golf zodra de tekst korter is */
     .gz-hero {
-        min-height: 508px;
+        min-height: calc(590px - var(--sp-golf) - var(--golf) * .7);
         padding-top: 172px !important;
-        padding-bottom: 82px !important;
+        padding-bottom: calc(var(--sp-golf) + var(--golf) * .7) !important;
     }
 }
 
 @media (min-width: 1025px) and (max-width: 1319px) {
-    /* Hero: hoogte en ruimte van 1025 tot 1319px */
+    /* Hero: hoogte en ruimte van 1025 tot 1319px. Onderaan zoals vanaf 1320px; de min-height houdt de hero samen minstens 762px hoog */
     .gz-hero {
-        min-height: 576px;
+        min-height: calc(612px - var(--sp-golf) - var(--golf) * .7);
         padding-top: 150px !important;
-        padding-bottom: 36px !important;
+        padding-bottom: calc(var(--sp-golf) + var(--golf) * .7) !important;
     }
 }
 
