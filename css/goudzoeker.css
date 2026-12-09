@@ -621,6 +621,13 @@ html body .text-widget-content :is(p, li) * {
     top: calc(var(--sp-sectie) - 128px) !important;
 }
 
+@media (min-width: 1025px) {
+    /* Ankers vanaf 1025px: het blok direct onder de golf van de hero heeft bovenaan minder ruimte dan --sp-sectie (zie hierboven), dus schuift zijn anker evenveel mee. Anders valt op brede schermen de bovenrand van zijn inhoud onder de balk (gemeten met gz-controle.js, 9 december 2026) */
+    .gz-hero:has(> .divider-box-bottom) + .gz-sectie > .anchor-point-link {
+        top: calc(var(--sp-golf) - clamp(0px, (100vw - 1200px) * .055, 30px) - 128px) !important;
+    }
+}
+
 @media (max-width: 1024px) {
     /* Ankers tot 1024px: de mobiele balk is 62 tot 70px hoog. De inhoud landt op 90px van boven */
     .content > :is(.gz-sectie, .gz-sectie-onder-0) > .anchor-point-link {
