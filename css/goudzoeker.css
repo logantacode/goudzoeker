@@ -61,7 +61,7 @@
     /* BORDER RADIUS */
     --br-block: 30px;
     --br-field: 60px;
-    --br-button: 999px;
+    --br-button: 30px;
     /* BEWEGING */
     /* Eén bewegingstaal voor de hele site (zie goudzoeker.js): een element verschijnt één keer, met een fade en een kleine verschuiving */
     --mv-duur: .6s;
@@ -1131,7 +1131,7 @@ html body .text-widget-content :is(p, li) * {
     --start: 150px;
     --lengte: clamp(200px, calc(50vw - 620px), 320px);
     --schuif: clamp(0px, calc(1131px - 50vw), 180px);
-    /* Herofoto: bij een nieuwe foto alleen deze regel aanpassen. Volledige URL uit de map uploads, niet uit thumbnails */
+    /* Herofoto: volledige URL uit de map uploads, niet uit thumbnails. Alleen de link vervangen volstaat bij een foto met dezelfde uitsnede (kruin op 22,5 % van de fotohoogte). Bij een andere uitsnede ook --kruin en --schuif opnieuw bepalen (Goudzoeker-website.md, Hero) */
     --hero-foto: url("https://content.app-sources.com/s/184041062913618641/uploads/Fotos/goudzoeker-hero-mxa6afs4p5vr.jpg?format=webp");
     background-image: linear-gradient(var(--hoek), var(--co-secondary4) calc(50% + var(--start)), color-mix(in srgb, var(--co-secondary4) 95.7%, transparent) calc(50% + var(--start) + var(--lengte) * .125), color-mix(in srgb, var(--co-secondary4) 84.4%, transparent) calc(50% + var(--start) + var(--lengte) * .25), color-mix(in srgb, var(--co-secondary4) 68.4%, transparent) calc(50% + var(--start) + var(--lengte) * .375), color-mix(in srgb, var(--co-secondary4) 50%, transparent) calc(50% + var(--start) + var(--lengte) * .5), color-mix(in srgb, var(--co-secondary4) 31.6%, transparent) calc(50% + var(--start) + var(--lengte) * .625), color-mix(in srgb, var(--co-secondary4) 15.6%, transparent) calc(50% + var(--start) + var(--lengte) * .75), color-mix(in srgb, var(--co-secondary4) 4.3%, transparent) calc(50% + var(--start) + var(--lengte) * .875), transparent calc(50% + var(--start) + var(--lengte))), var(--hero-foto) !important;
     background-size: 100% 100%, auto max(100%, calc((100% - var(--kruin)) * 1.2907)) !important;
