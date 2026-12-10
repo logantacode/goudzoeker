@@ -189,12 +189,16 @@ html body .text-widget-content :is(p, li) * {
     transition: color .2s, border-color .2s, opacity .3s;
 }
 
-/* Menuknop "Eens praten?": goud bij hover, klik, focus en op de eigen pagina */
+/* Menuknop "Eens praten?": goud bij hover, klik en focus. Goud op zijn eigen pagina wacht op aparte pagina's (Goudzoeker-website, Links) */
 .header-widget a.theme-button:hover,
 .header-widget a.theme-button:focus-visible,
-.header-widget a.theme-button:active,
-.header-widget a.theme-button.is-actief {
+.header-widget a.theme-button:active {
     border-color: var(--co-secondary1) !important;
+    color: var(--co-secondary1) !important;
+}
+
+/* Menu-items: goud bij focus. Hover en het actieve item kleurt Simvoly zelf goud, via de stijl van de menuwidget */
+.header-widget a.website-nav-link:focus-visible {
     color: var(--co-secondary1) !important;
 }
 
