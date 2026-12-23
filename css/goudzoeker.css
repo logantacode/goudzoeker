@@ -1124,19 +1124,28 @@ html body .text-widget-content :is(p, li) * {
 }
 
 /* === HEROS === */
-/* Hero met foto rechtsonder en verloop naar papier */
+/* Hero met foto rechtsonder en verloop naar papier. De foto kies je in Simvoly, als achtergrondbeeld van het blok; deze CSS regelt alleen maat, plaats en verloop. Zo delen alle pagina's met een herofoto deze regels, zolang de foto dezelfde uitsnede heeft (kruin op 22,5 % van de fotohoogte). Bij een andere uitsnede ook --kruin en --schuif opnieuw bepalen (Goudzoeker-website.md, Hero) */
 .gz-hero {
     --kruin: 139px;
     --hoek: 114deg;
     --start: 150px;
     --lengte: clamp(200px, calc(50vw - 620px), 320px);
     --schuif: clamp(0px, calc(1131px - 50vw), 180px);
-    /* Herofoto: volledige URL uit de map uploads, niet uit thumbnails. Alleen de link vervangen volstaat bij een foto met dezelfde uitsnede (kruin op 22,5 % van de fotohoogte). Bij een andere uitsnede ook --kruin en --schuif opnieuw bepalen (Goudzoeker-website.md, Hero) */
-    --hero-foto: url("https://content.app-sources.com/s/184041062913618641/uploads/Fotos/goudzoeker-hero-mxa6afs4p5vr.jpg?format=webp");
-    background-image: linear-gradient(var(--hoek), var(--co-secondary4) calc(50% + var(--start)), color-mix(in srgb, var(--co-secondary4) 95.7%, transparent) calc(50% + var(--start) + var(--lengte) * .125), color-mix(in srgb, var(--co-secondary4) 84.4%, transparent) calc(50% + var(--start) + var(--lengte) * .25), color-mix(in srgb, var(--co-secondary4) 68.4%, transparent) calc(50% + var(--start) + var(--lengte) * .375), color-mix(in srgb, var(--co-secondary4) 50%, transparent) calc(50% + var(--start) + var(--lengte) * .5), color-mix(in srgb, var(--co-secondary4) 31.6%, transparent) calc(50% + var(--start) + var(--lengte) * .625), color-mix(in srgb, var(--co-secondary4) 15.6%, transparent) calc(50% + var(--start) + var(--lengte) * .75), color-mix(in srgb, var(--co-secondary4) 4.3%, transparent) calc(50% + var(--start) + var(--lengte) * .875), transparent calc(50% + var(--start) + var(--lengte))), var(--hero-foto) !important;
-    background-size: 100% 100%, auto max(100%, calc((100% - var(--kruin)) * 1.2907)) !important;
-    background-position: 0 0, calc(100% + var(--schuif)) 100% !important;
+    background-size: auto max(100%, calc((100% - var(--kruin)) * 1.2907)) !important;
+    background-position: calc(100% + var(--schuif)) 100% !important;
     background-repeat: no-repeat !important;
+}
+
+/* Hero: het verloop ligt over de foto, maar onder de golf en de tekst (Simvoly geeft die z-index 1 en 2). ::before is bij Simvoly de clearfix van het blok; hier staat hij absoluut, dus telt hij niet mee in de opbouw */
+.gz-hero::before {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: block;
+    background-image: linear-gradient(var(--hoek), var(--co-secondary4) calc(50% + var(--start)), color-mix(in srgb, var(--co-secondary4) 95.7%, transparent) calc(50% + var(--start) + var(--lengte) * .125), color-mix(in srgb, var(--co-secondary4) 84.4%, transparent) calc(50% + var(--start) + var(--lengte) * .25), color-mix(in srgb, var(--co-secondary4) 68.4%, transparent) calc(50% + var(--start) + var(--lengte) * .375), color-mix(in srgb, var(--co-secondary4) 50%, transparent) calc(50% + var(--start) + var(--lengte) * .5), color-mix(in srgb, var(--co-secondary4) 31.6%, transparent) calc(50% + var(--start) + var(--lengte) * .625), color-mix(in srgb, var(--co-secondary4) 15.6%, transparent) calc(50% + var(--start) + var(--lengte) * .75), color-mix(in srgb, var(--co-secondary4) 4.3%, transparent) calc(50% + var(--start) + var(--lengte) * .875), transparent calc(50% + var(--start) + var(--lengte)));
+    content: "";
 }
 
 @media (min-width: 1320px) {
@@ -1207,9 +1216,13 @@ html body .text-widget-content :is(p, li) * {
         --band: calc(64.7vw + 60px);
         padding-top: 110px !important;
         padding-bottom: calc(var(--band) + 50px) !important;
-        background-image: linear-gradient(var(--co-secondary4) calc(100% - var(--band)), transparent calc(100% - var(--band))), var(--hero-foto) !important;
-        background-size: 100% 100%, 113.6% auto !important;
-        background-position: 0 0, 100% 100% !important;
+        background-size: 113.6% auto !important;
+        background-position: 100% 100% !important;
+    }
+
+    /* Hero tot 1024px: papier achter de tekst, met een harde rand boven de foto */
+    .gz-hero::before {
+        background-image: linear-gradient(var(--co-secondary4) calc(100% - var(--band)), transparent calc(100% - var(--band)));
     }
 
     /* Tekstkolom over de volle breedte, maar maximaal 680px voor een leesbare regellengte */
@@ -1230,8 +1243,8 @@ html body .text-widget-content :is(p, li) * {
         --band: min(120vw, 600px);
         padding-top: 100px !important;
         padding-bottom: calc(var(--band) + 40px) !important;
-        background-size: 100% 100%, auto max(var(--band), calc((var(--band) - 100px) * 1.2907), 88vw) !important;
-        background-position: 0 0, 70% 100% !important;
+        background-size: auto max(var(--band), calc((var(--band) - 100px) * 1.2907), 88vw) !important;
+        background-position: 70% 100% !important;
     }
 }
 
